@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denzel — Investis en toi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --beige: #E8DDD0;
+    --sand: #C9B99A;
+    --brown: #8B6F5A;
+    --dark: #2C2418;
+    --accent: #C4956A;
+    --white: #FDFAF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; animation: fadeIn 0.5s ease; }
+  .page.active { display: flex; flex-direction: column; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== HOME PAGE ===== */
+  #home {
+    background: var(--white);
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--beige) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #home::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, var(--beige) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .home-inner {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-wrap {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: var(--beige);
+    margin: 0 auto 20px;
+    border: 3px solid var(--sand);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(196,149,106,0.12);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--sand);
+    margin: 0 auto 28px;
+  }
+
+  .choice-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .btn-group { display: flex; flex-direction: column; gap: 12px; }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1.5px solid var(--beige);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139,111,90,0.12);
+  }
+
+  .btn-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .btn-icon.ugc { background: rgba(196,149,106,0.15); }
+  .btn-icon.trading { background: rgba(44,36,24,0.08); }
+  .btn-icon.both { background: rgba(201,185,154,0.25); }
+
+  .btn-text { flex: 1; margin: 0 14px; }
+  .btn-title { font-size: 15px; font-weight: 500; color: var(--dark); display: block; }
+  .btn-desc { font-size: 12px; color: var(--brown); font-weight: 300; display: block; margin-top: 2px; }
+
+  .btn-arrow { color: var(--sand); font-size: 18px; transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* ===== INNER PAGES ===== */
+  .inner-page {
+    background: var(--white);
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .page-header {
+    padding: 24px 24px 0;
+    position: relative;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--brown);
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    margin-bottom: 28px;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  .hero-band {
+    margin: 0 24px;
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .hero-band.ugc-band { background: linear-gradient(135deg, #E8DDD0 0%, #F0E6D8 100%); }
+  .hero-band.trading-band { background: linear-gradient(135deg, #2C2418 0%, #4A3828 100%); }
+  .hero-band.both-band { background: linear-gradient(135deg, #C9B99A 0%, #D4C4A8 100%); }
+
+  .hero-band .band-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .ugc-band .band-tag { color: var(--accent); }
+  .trading-band .band-tag { color: var(--sand); }
+  .both-band .band-tag { color: var(--dark); }
+
+  .hero-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .ugc-band h2, .both-band h2 { color: var(--dark); }
+  .trading-band h2 { color: var(--white); }
+
+  .hero-band p {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .ugc-band p, .both-band p { color: var(--brown); }
+  .trading-band p { color: rgba(253,250,247,0.7); }
+
+  .band-emoji {
+    position: absolute;
+    right: 20px; bottom: 16px;
+    font-size: 48px;
+    opacity: 0.25;
+  }
+
+  /* Content sections */
+  .page-content { padding: 0 24px; flex: 1; }
+
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  /* Proof cards */
+  .proof-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .proof-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .proof-name { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .proof-result { font-size: 12px; color: var(--brown); font-weight: 300; margin-top: 3px; }
+  .proof-result strong { color: var(--accent); font-weight: 500; }
+
+  /* Steps */
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-text { font-size: 13px; color: var(--dark); font-weight: 300; line-height: 1.5; }
+  .step-text strong { font-weight: 500; }
+
+  /* CTA */
+  .cta-wrap { padding: 24px; padding-top: 8px; }
+
+  .cta-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 14px;
+    border: none;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(196,149,106,0.3);
+  }
+
+  .cta-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--sand);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  /* ===== FORM PAGE ===== */
+  #form-page {
+    background: var(--white);
+  }
+
+  .form-header {
+    padding: 24px 24px 0;
+  }
+
+  .form-progress {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 32px;
+  }
+
+  .progress-dot {
+    height: 3px;
+    flex: 1;
+    border-radius: 2px;
+    background: var(--beige);
+    transition: background 0.3s;
+  }
+
+  .progress-dot.done { background: var(--accent); }
+  .progress-dot.active { background: var(--dark); }
+
+  .form-step { display: none; padding: 0 24px; flex: 1; }
+  .form-step.active { display: flex; flex-direction: column; }
+
+  .form-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .form-hint {
+    font-size: 13px;
+    color: var(--brown);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid var(--beige);
+    border-radius: 12px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 8px;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+
+  .form-input-row { display: flex; gap: 10px; margin-bottom: 8px; }
+  .form-input-row .form-input { margin-bottom: 0; }
+
+  .choice-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .choice-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1.5px solid var(--beige);
+    border-radius: 12px;
+    background: var(--cream);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .choice-item:hover { border-color: var(--sand); }
+  .choice-item.selected { border-color: var(--accent); background: rgba(196,149,106,0.08); }
+
+  .choice-check {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--sand);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .choice-item.selected .choice-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-size: 11px;
+  }
+
+  .choice-text { font-size: 14px; color: var(--dark); font-weight: 400; }
+
+  .form-nav {
+    padding: 20px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: none;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .next-btn:hover { background: var(--accent); }
+
+  .skip-btn {
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--sand);
+    cursor: pointer;
+    padding: 8px;
+    text-align: center;
+  }
+
+  /* Success */
+  #success-page {
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+    background: var(--white);
+  }
+
+  .success-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(196,149,106,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .success-text {
+    font-size: 14px;
+    color: var(--brown);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .calendly-btn {
+    display: inline-block;
+    padding: 17px 32px;
+    border-radius: 12px;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .calendly-btn:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="page active">
+  <div class="home-inner">
+    <div class="avatar-wrap">🤝</div>
+    <span class="tag">Denzel · Paris</span>
+    <h1>Tu veux créer un <em>revenu en ligne</em> ?</h1>
+    <p class="subtitle">J'aide salariés & étudiants à générer un revenu grâce au contenu UGC et au trading.</p>
+    <div class="divider"></div>
+    <p class="choice-label">Choisis ce qui te correspond</p>
+    <div class="btn-group">
+      <div class="btn" onclick="goTo('ugc')">
+        <div class="btn-icon ugc">🎬</div>
+        <div class="btn-text">
+          <span class="btn-title">Faire de l'UGC</span>
+          <span class="btn-desc">Crée du contenu, travaille avec des marques</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </div>
+      <div class="btn" onclick="goTo('trading')">
+        <div class="btn-icon trading">📈</div>
+        <div class="btn-text">
+          <span class="btn-title">Apprendre le trading</span>
+          <span class="btn-desc">Fais travailler ton argent intelligemment</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </div>
+      <div class="btn" onclick="goTo('both')">
+        <div class="btn-icon both">⚡</div>
+        <div class="btn-text">
+          <span class="btn-title">Les deux m'intéressent</span>
+          <span class="btn-desc">Double compétence, double revenu</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UGC PAGE ===== -->
+<div id="ugc" class="page inner-page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goTo('home')">← Retour</button>
+  </div>
+  <div class="hero-band ugc-band" style="margin: 0 24px 28px;">
+    <span class="band-tag">Contenu UGC</span>
+    <h2>Génère tes premiers revenus en créant du contenu</h2>
+    <p>Pas besoin de followers. Tu filmes, les marques te payent.</p>
+    <span class="band-emoji">🎬</span>
+  </div>
+  <div class="page-content">
+    <p class="section-title">Comment ça marche</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Tu choisis tes créneaux</strong> — tu travailles à ton rythme, depuis chez toi</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Les marques t'envoient leurs produits</strong> — tu crées des vidéos courtes pour elles</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Tu es payé(e) par collaboration</strong> — entre 60€ et 150€ dès les premières semaines</div>
+      </div>
+    </div>
+    <p class="section-title">Ils l'ont fait</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-name">Assetou</div>
+        <div class="proof-result"><strong>Plusieurs deals signés</strong> en quelques semaines après le coaching</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-name">Idaline · Espagne</div>
+        <div class="proof-result">Premiers contrats UGC obtenus <strong>à distance</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-wrap">
+    <button class="cta-btn" onclick="startForm('ugc')">Je veux me lancer →</button>
+    <p class="cta-note">Réponds à 7 questions · RDV offert</p>
+  </div>
+</div>
+
+<!-- ===== TRADING PAGE ===== -->
+<div id="trading" class="page inner-page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goTo('home')">← Retour</button>
+  </div>
+  <div class="hero-band trading-band" style="margin: 0 24px 28px;">
+    <span class="band-tag">Trading & Investissement</span>
+    <h2 style="color: #FDFAF7;">Fais travailler ton argent intelligemment</h2>
+    <p style="color: rgba(253,250,247,0.7);">Une méthode structurée pour générer un revenu passif réel.</p>
+    <span class="band-emoji">📈</span>
+  </div>
+  <div class="page-content">
+    <p class="section-title">Ce que tu vas apprendre</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Les bases solides</strong> — lecture de marché, gestion du risque, psychologie du trader</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Une stratégie claire</strong> — pas de hasard, un plan de trading défini et reproductible</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Un suivi personnalisé</strong> — tu n'es pas seul(e), je t'accompagne à chaque étape</div>
+      </div>
+    </div>
+    <p class="section-title">Résultats</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-name">Communauté JiFu</div>
+        <div class="proof-result">Des membres qui génèrent <strong>des revenus réguliers</strong> grâce au trading</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-name">Suivi de portefeuille</div>
+        <div class="proof-result">Flyers de succès disponibles — <strong>résultats réels, vérifiables</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-wrap">
+    <button class="cta-btn" onclick="startForm('trading')">Je veux me lancer →</button>
+    <p class="cta-note">Réponds à 7 questions · RDV offert</p>
+  </div>
+</div>
+
+<!-- ===== BOTH PAGE ===== -->
+<div id="both" class="page inner-page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goTo('home')">← Retour</button>
+  </div>
+  <div class="hero-band both-band" style="margin: 0 24px 28px;">
+    <span class="band-tag">Double revenu</span>
+    <h2>UGC + Trading — la combinaison gagnante</h2>
+    <p>Un revenu actif via le contenu, un revenu passif via le trading.</p>
+    <span class="band-emoji">⚡</span>
+  </div>
+  <div class="page-content">
+    <p class="section-title">Pourquoi les deux ?</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">🎬</div>
+        <div class="step-text"><strong>L'UGC</strong> te génère des revenus immédiats — dès les premières semaines</div>
+      </div>
+      <div class="step">
+        <div class="step-num">📈</div>
+        <div class="step-text"><strong>Le trading</strong> fait travailler cet argent — tu construis dans la durée</div>
+      </div>
+      <div class="step">
+        <div class="step-num">⚡</div>
+        <div class="step-text"><strong>Ensemble</strong> — tu ne dépends plus d'une seule source de revenu</div>
+      </div>
+    </div>
+    <p class="section-title">Ils l'ont fait</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-name">Assetou</div>
+        <div class="proof-result"><strong>Plusieurs deals UGC signés</strong> — revenue réinvesti en trading</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-name">Communauté JiFu</div>
+        <div class="proof-result">Membres combinant <strong>contenu et investissement</strong> pour maximiser leurs revenus</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-wrap">
+    <button class="cta-btn" onclick="startForm('both')">Je veux me lancer →</button>
+    <p class="cta-note">Réponds à 7 questions · RDV offert</p>
+  </div>
+</div>
+
+<!-- ===== FORM PAGE ===== -->
+<div id="form-page" class="page inner-page">
+  <div class="form-header">
+    <button class="back-btn" id="form-back-btn">← Retour</button>
+    <div class="form-progress">
+      <div class="progress-dot active" id="dot-1"></div>
+      <div class="progress-dot" id="dot-2"></div>
+      <div class="progress-dot" id="dot-3"></div>
+      <div class="progress-dot" id="dot-4"></div>
+      <div class="progress-dot" id="dot-5"></div>
+      <div class="progress-dot" id="dot-6"></div>
+      <div class="progress-dot" id="dot-7"></div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="form-step active" id="step-1">
+    <p class="form-q" style="padding: 0 24px;">Comment tu t'appelles ?</p>
+    <p class="form-hint" style="padding: 0 24px;">On va faire connaissance</p>
+    <div style="padding: 0 24px;">
+      <div class="form-input-row">
+        <input class="form-input" placeholder="Prénom" id="input-prenom">
+        <input class="form-input" placeholder="Nom" id="input-nom">
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="form-step" id="step-2">
+    <p class="form-q" style="padding: 0 24px;">Ton @ Instagram</p>
+    <p class="form-hint" style="padding: 0 24px;">Pour qu'on puisse rester en contact</p>
+    <div style="padding: 0 24px;">
+      <input class="form-input" placeholder="@ton.pseudo" id="input-insta">
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="form-step" id="step-3">
+    <p class="form-q" style="padding: 0 24px;">Tu es... ?</p>
+    <p class="form-hint" style="padding: 0 24px;">Ta situation actuelle</p>
+    <div style="padding: 0 24px;" class="choice-list">
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Salarié(e)</span>
+      </div>
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Étudiant(e)</span>
+      </div>
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Alternant(e)</span>
+      </div>
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Autre</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="form-step" id="step-4">
+    <p class="form-q" style="padding: 0 24px;">Qu'est-ce qui t'intéresse ?</p>
+    <p class="form-hint" style="padding: 0 24px;">Tu peux choisir plusieurs réponses</p>
+    <div style="padding: 0 24px;" class="choice-list" id="step4-choices">
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Créer un revenu via le contenu UGC</span>
+      </div>
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Apprendre le trading / investissement</span>
+      </div>
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Les deux</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="form-step" id="step-5">
+    <p class="form-q" style="padding: 0 24px;">Où tu en es ?</p>
+    <p class="form-hint" style="padding: 0 24px;">Ton niveau aujourd'hui</p>
+    <div style="padding: 0 24px;" class="choice-list">
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Je pars de zéro, je veux apprendre</span>
+      </div>
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">J'ai déjà des bases, je veux passer à la vitesse sup'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="form-step" id="step-6">
+    <p class="form-q" style="padding: 0 24px;">Qu'est-ce qui t'a bloqué jusqu'ici ?</p>
+    <p class="form-hint" style="padding: 0 24px;">Plusieurs réponses possibles — sois honnête, ça m'aide à mieux t'accompagner</p>
+    <div style="padding: 0 24px;" class="choice-list">
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Je ne savais pas par où commencer</span>
+      </div>
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">J'avais peur de perdre de l'argent</span>
+      </div>
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Je manquais de temps</span>
+      </div>
+      <div class="choice-item multi" onclick="toggleChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Je ne faisais pas confiance aux opportunités en ligne</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="form-step" id="step-7">
+    <p class="form-q" style="padding: 0 24px;">Tu es prêt(e) à t'engager ?</p>
+    <p class="form-hint" style="padding: 0 24px;">Rejoindre le programme implique un investissement de départ + un abonnement mensuel</p>
+    <div style="padding: 0 24px;" class="choice-list">
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">Oui, je suis prêt(e)</span>
+      </div>
+      <div class="choice-item" onclick="selectChoice(this)">
+        <div class="choice-check"></div>
+        <span class="choice-text">J'ai encore des questions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-nav">
+    <button class="next-btn" id="next-btn" onclick="nextStep()">Continuer →</button>
+  </div>
+</div>
+
+<!-- ===== SUCCESS ===== -->
+<div id="success-page" class="page">
+  <div class="success-icon">✓</div>
+  <h2 class="success-title">C'est bon !</h2>
+  <p class="success-text">Tes réponses ont bien été reçues.<br>Réserve maintenant ton créneau — je t'explique tout en 20-30 min.</p>
+  <button class="calendly-btn" onclick="window.open('https://calendly.com/denzeldmd/30min','_blank')">
+    Réserver mon RDV →
+  </button>
+  <p style="margin-top: 32px; font-size: 11px; color: var(--sand); font-weight: 300; max-width: 280px; line-height: 1.6; text-align:center;">
+    Dans la version finale sur Tally.so, tes réponses seront automatiquement enregistrées dans ton tableau de suivi avant d'arriver ici.
+  </p>
+</div>
+
+<script>
+  let currentStep = 1;
+  let formContext = 'ugc';
+
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function startForm(context) {
+    formContext = context;
+    currentStep = 1;
+    // Reset all choices in step 4
+    const choices = document.querySelectorAll('#step4-choices .choice-item');
+    choices.forEach(c => {
+      c.classList.remove('selected');
+      c.querySelector('.choice-check').textContent = '';
+    });
+
+    updateFormUI();
+    goTo('form-page');
+
+    document.getElementById('form-back-btn').onclick = () => goTo(context);
+  }
+
+  function updateFormUI() {
+    document.querySelectorAll('.form-step').forEach((s, i) => {
+      s.classList.toggle('active', i + 1 === currentStep);
+    });
+    document.querySelectorAll('.progress-dot').forEach((d, i) => {
+      d.classList.remove('done', 'active');
+      if (i + 1 < currentStep) d.classList.add('done');
+      if (i + 1 === currentStep) d.classList.add('active');
+    });
+    const btn = document.getElementById('next-btn');
+    if (btn) btn.textContent = currentStep === 7 ? 'Envoyer →' : 'Continuer →';
+  }
+
+  function nextStep() {
+    if (currentStep === 7) {
+      goTo('success-page');
+      return;
+    }
+    let next = currentStep + 1;
+    if (next === 4 && formContext !== 'both') next = 5;
+    currentStep = next;
+    updateFormUI();
+    window.scrollTo(0, 0);
+  }
+
+  function selectChoice(el) {
+    const parent = el.closest('.choice-list');
+    parent.querySelectorAll('.choice-item').forEach(i => {
+      i.classList.remove('selected');
+      i.querySelector('.choice-check').textContent = '';
+    });
+    el.classList.add('selected');
+    el.querySelector('.choice-check').textContent = '✓';
+  }
+
+  function toggleChoice(el) {
+    el.classList.toggle('selected');
+    const check = el.querySelector('.choice-check');
+    check.textContent = el.classList.contains('selected') ? '✓' : '';
+  }
+</script>
+</body>
+</html>
